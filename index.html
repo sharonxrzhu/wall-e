@@ -6,10 +6,10 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <meta name="description" content="ECE 5725 final project report for an interactive, offline WALL-E robot.">
+    <meta name="author" content="Xinrong Zhu (xz875) and Jeongyoon Rhee (jr397)">
 
-    <title>Starter Template for Bootstrap</title>
+    <title>WALL-E Interactive Robot | ECE 5725</title>
 
     <!-- Bootstrap core CSS -->
     <link href="dist/css/bootstrap.min.css" rel="stylesheet">
@@ -42,7 +42,7 @@
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
           </button>
-          <a class="navbar-brand" href="#">Project name</a>
+          <a class="navbar-brand" href="#">WALL-E Robot</a>
         </div>
         <div id="navbar" class="collapse navbar-collapse">
           <ul class="nav navbar-nav">
@@ -50,8 +50,8 @@
             <li><a href="#intro">Introduction</a></li>
             <li><a href="#obj">Project Objective</a></li>
             <li><a href="#design">Design</a></li>
-            <li><a href="#drawings">Drawings</a></li>
-            <li><a href="#testing">Testing</a></li>
+            <li><a href="#drawings">Electrical Design</a></li>
+            <li><a href="#testing">Software</a></li>
             <li><a href="#result">Result</a></li>
           </ul>
         </div><!--/.nav-collapse -->
@@ -61,8 +61,9 @@
     <div class="container">
 
       <div class="starter-template">
-        <h1>Awesome ECE5725 Project</h1>
-        <p class="lead">Really Awesome<br>A Project By Jane Doe.</p>
+        <h1>Interactive WALL-E Robot</h1>
+        <p class="lead">
+        An ECE 5725 Final Project by Xinrong Zhu (xz875) and Jeongyoon Rhee (jr397)</p>
       </div>
 
       <hr>
@@ -75,21 +76,33 @@
 
       <div style="text-align:center;">
               <h2>Introduction</h2>
-              <p style="text-align: left;padding: 0px 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
+              <p style="text-align: left;padding: 0px 30px;">
+                This project presents an interactive desktop WALL-E robot built around a Raspberry Pi 4.
+                The system is designed to move with two DC motors, two degrees of freedom head, and one degree of freedom arms.
+                It has two modes, driver control and voice control. During driver control, an EasySMX X15 game controller sends motion commands over Bluetooth, and WALL-E displays
+                what it sees from the camera through the piTFT. In voice control mode, it can recognize a face with a camera, understand voice commands, and respond
+                through speech and an emotional display. It can perform gestures and short dance routines,
+                and answer simple conversational questions and mathematical word problems.
+              </p>
+              <p style="text-align: left;padding: 0px 30px;">
+              </p>
       </div>
 
     <hr id='obj'>
 
       <div class="row">
           <div class="col-md-4" style="text-align:center;">
-          <img class="img-rounded" src="pics/1.jpg" alt="Generic placeholder image" width="240" height="240">
+          <img class="img-rounded" src="pics/1.jpg" alt="WALL-E robot or system image" width="240" height="300">
           </div>
-          <div class="col-md-8" style="font-size:18px;">
+          <div class="col-md-8">
           <h2>Project Objective:</h2>
           <ul>
-              <li>some important objectives.some important objectives.some important objectives.some important objectives.</li>
-                <li>some other important objectives.</li>
-            <li>some not-that-important objectives.</li>
+              <li>Build a safe, responsive, and recognizable WALL-E-inspired robot using a Raspberry Pi 4.</li>
+              <li>Combine motion, vision, voice, conversation, and a visual expression interface into one system.</li>
+              <li>Support natural voice commands for driving, gestures, head movement, and dancing.</li>
+              <li>Run speech recognition and language processing locally without cloud APIs.</li>
+              <li>Detect and track a face while preventing the robot from colliding with nearby obstacles.</li>
+              <li>Display listening, thinking, acting, and emotional states on a 320 × 240 PiTFT.</li>
           </ul>
           </div>
       </div>
@@ -97,22 +110,52 @@
     <hr id='design'>
 
       <div style="text-align:center;">
-              <h2>Design</h2>
-              <p style="text-align: left;padding: 0px 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
+              <h2>Mechanical Design</h2>
+              <p style="text-align: left;padding: 0px 30px;">We adapted an existing WALL-E model in Autodesk Fusion 360, modifying its parts to fit the robot’s hardware around a Raspberry Pi 4. Each side of the base has two LEGO wheels connected by a tread. A yellow motor directly drives one wheel on each side, moving the tread around both wheels. We 3D-printed the custom parts and spray-painted them to give WALL-E a retro, worn look.</p>
+              <p style="text-align: left;padding: 0px 30px;">The head has two degrees of freedom. The pan servo sits inside the body and connects directly to the neck, turning the head and neck together left and right. The tilt servo sits at the top of the neck and nods the head forward and backward. The Raspberry Pi Camera sits inside the head and moves with it. Each arm has one degree of freedom and uses its own servo to move up and down. The speaker hangs off the back of the robot.</p>
+              <p style="text-align: left;padding: 0px 30px;">The base model is the <a href="https://makerworld.com/en/models/620832-higher-quality-wall-e-model#profileId-1951286">Higher Quality Wall-E Model on MakerWorld</a>.</p>
+              <div class="row" style="max-width: 930px; margin: 0 auto;">
+                  <figure class="col-xs-6">
+                      <img class="img-rounded img-responsive" src="pics/cad_front.png" alt="Front view of the WALL-E CAD model" width="450">
+                      <figcaption>Front side view of the WALL-E CAD assembly</figcaption>
+                  </figure>
+                  <figure class="col-xs-6">
+                      <img class="img-rounded img-responsive" src="pics/cad_back.png" alt="Back view of the WALL-E CAD model" width="450">
+                      <figcaption>Back view of the WALL-E CAD assembly</figcaption>
+                  </figure>
+              </div>
       </div>
 
     <hr id='drawings'>
 
-      <div style="text-align:center;">
-              <h2>Drawings</h2>
-              <p style="text-align: left;padding: 0px 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
+      <div style="padding: 0 30px;">
+              <h2 class="text-center">Electrical Design</h2>
+              <h4>Power Distribution</h4>
+              <p>A 5 V power bank powers the Raspberry Pi 4, and a separate 6 V battery feeds the motor supply input (VM) on the SparkFun TB6612FNG dual H-bridge from Lab 3. The 6V battery pack also powers the four servos. The Pi, motor driver, motor battery, and servo supply share a common ground so the GPIO signals have the same voltage reference.</p>
+
+              <h4>Drive Motors and Servos</h4>
+              <p>Each H-bridge channel drives one tread motor. Two GPIO signals per channel set the direction, and the PWM input is used as a digital enable for full-power movement. Each arm and each head axis has its own servo signal. </p>
+
+              <h4>Camera, Display, and Audio</h4>
+              <p>The Raspberry Pi Camera Module 3 connects through the Pi's CSI ribbon connector. The 2.8-inch capacitive PiTFT mounts on the GPIO header and uses SPI for the 320 × 240 display and I²C for touch. The rear speaker receives analog audio through the Pi's 3.5 mm jack.</p>
+
+              <h4>Wiring Diagram</h4>
+              <figure class="text-center">
+                  <img class="img-rounded img-responsive" style="margin: 0 auto;" src="pics/wiring_diagram.png" alt="WALL-E electrical wiring diagram">
+                  <figcaption>WALL-E electrical wiring diagram</figcaption>
+              </figure>
       </div>
 
     <hr id='testing'>
 
-      <div style="text-align:center;">
-              <h2>Testing</h2>
-              <p style="text-align: left;padding: 0px 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
+      <div style="padding: 0 30px;">
+              <h2 class="text-center">Software</h2>
+              <h4>Driver Control</h4>
+              <p>In driver-control mode, the Raspberry Pi reads an EasySMX X15 gamepad paired over Bluetooth in Pro Controller mode. A Python program uses Pygame to read the sticks and buttons. The left stick drives and turns the robot, the right stick pans and tilts the head, and the shoulder buttons raise and lower each arm independently.</p>
+              <p>The drive code ignores small stick movements and uses the dominant axis to choose between driving straight and turning. The motors run at full power when commanded. The code briefly disables the motor outputs before reversing direction and stops the treads when the stick returns to center or the controller disconnects.</p>
+              <p>The servo code turns gamepad input into small position updates and uses pigpio to generate DMA-timed 50 Hz pulses for the head and arms. A separate process handles the live camera feed and writes frames to the PiTFT, keeping camera processing out of the controller loop.</p>
+              <h4>Voice Control</h4>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
       </div>
 
     <hr id='result'>
@@ -148,21 +191,35 @@
       <div style="font-size:18px">
           <h2>Parts List</h2>
           <ul>
-              <li>Raspberry Pi $35.00</li>
-              <li>Raspberry Pi Camera V2 $25.00</li>
-              <a href="https://www.adafruit.com/product/1463"><li>NeoPixel Ring - $9.95</li></a>
-              <li>LEDs, Resistors and Wires - Provided in lab</li>
+              <li>Raspberry Pi 4, 2GB RAM</li>
+              <li>2.8-inch 320 × 240 ILI9341 PiTFT</li>
+              <li>Raspberry Pi Camera Module 3</li>
+              <li>Lab 3 two-wheel DC motor assembly and motor driver</li>
+              <li>TB6612FNG motor driver, in the original design</li>
+              <li>Four SG92R micro servos</li>
+              <li>PCA9685 I2C servo controller, in the original design</li>
+              <li>HC-SR04 ultrasonic distance sensor</li>
+              <li>USB microphone and speaker</li>
+              <li>Push-to-talk and emergency-stop controls</li>
+              <li>Separate servo power source</li>
+              <li>LEDs, resistors, wires, and other lab components</li>
           </ul>
-          <h3>Total: $69.95</h3>
+          <h3>Total Cost: [enter final amount]</h3>
       </div>
       <hr>
       <div style="font-size:18px">
           <h2>References</h2>
-          <a href="https://picamera.readthedocs.io/">PiCamera Document</a><br>
-          <a href="http://www.micropik.com/PDF/SG90Servo.pdf">Tower Pro Servo Datasheet</a><br>
+          <a href="https://www.raspberrypi.com/documentation/">Raspberry Pi Documentation</a><br>
+          <a href="https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf">PiCamera2 Manual</a><br>
+          <a href="https://www.ti.com/product/TB6612FNG">TB6612FNG Motor Driver Documentation</a><br>
+          <a href="https://www.adafruit.com/product/815">PCA9685 16-Channel Servo Driver</a><br>
+          <a href="http://abyz.me.uk/rpi/pigpio/">pigpio Library</a><br>
+          <a href="https://github.com/ggerganov/whisper.cpp">whisper.cpp</a><br>
+          <a href="https://github.com/ggerganov/llama.cpp">llama.cpp</a><br>
+          <a href="https://docs.opencv.org/">OpenCV Documentation</a><br>
+          <a href="https://www.pygame.org/docs/">Pygame Documentation</a><br>
+          <a href="https://espeak.sourceforge.net/">eSpeak NG</a><br>
           <a href="http://getbootstrap.com/">Bootstrap</a><br>
-          <a href="http://abyz.co.uk/rpi/pigpio/">Pigpio Library</a><br>
-          <a href="https://sourceforge.net/p/raspberry-gpio-python/wiki/Home/">R-Pi GPIO Document</a><br>
 
       </div>
 
@@ -171,11 +228,27 @@
       <div class="row">
               <h2>Code Appendix</h2>
               <pre><code>
-// Hello World.c
-int main(){
-  printf("Hello World.\n");
+// Rule-based command dispatch: hardware control is limited to validated actions.
+if (command == "forward") {
+    action_queue.put({"type": "forward", "duration": 2.0});
+} else if (command == "turn_left") {
+    action_queue.put({"type": "turn_left", "angle": 90});
+} else if (command == "wave") {
+    action_queue.put({"type": "wave"});
+} else if (command == "stop") {
+    emergency_stop.set();
 }
+
+// Illustrative face-tracking error calculation.
+face_x_error = detected_face_center_x - image_center_x;
+servo_position += TRACK_GAIN * face_x_error;
+servo_position = clamp(servo_position, servo_min, servo_max);
               </code></pre>
+              <p style="text-align:left;padding:0px 30px;">
+                Replace the illustrative appendix above with the team's key final source snippets:
+                command parsing and validation, multiprocessing communication, face-tracking control,
+                ultrasonic obstacle stopping, or PiTFT expression output.
+              </p>
       </div>
 
     </div><!-- /.container -->
