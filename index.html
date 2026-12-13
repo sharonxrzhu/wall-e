@@ -1,34 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="ECE 5725 final project report for an interactive, offline WALL-E robot.">
+    <meta name="description" content="ECE 5725 final project report: an offline, voice-controlled WALL-E robot on a Raspberry Pi 4.">
     <meta name="author" content="Xinrong Zhu (xz875) and Jeongyoon Rhee (jr397)">
-
     <title>WALL-E Interactive Robot | ECE 5725</title>
-
-    <!-- Bootstrap core CSS -->
     <link href="dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <!-- <link href="../../assets/css/ie10-viewport-bug-workaround.css" rel="stylesheet"> -->
-
-    <!-- Custom styles for this template -->
-    <link href="starter-template.css" rel="stylesheet">
-
-    <!-- Just for debugging purposes. Don't actually copy these 2 lines! -->
-    <!--[if lt IE 9]><script src="../../assets/js/ie8-responsive-file-warning.js"></script><![endif]-->
-    <!-- <script src="../../assets/js/ie-emulation-modes-warning.js"></script> -->
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+    <link href="css/style.css" rel="stylesheet">
   </head>
 
   <body>
@@ -42,227 +21,469 @@
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
           </button>
-          <a class="navbar-brand" href="#">WALL-E Robot</a>
+          <a class="navbar-brand" href="#top">WALL-E Robot</a>
         </div>
         <div id="navbar" class="collapse navbar-collapse">
           <ul class="nav navbar-nav">
-            <li class="active"><a href="#">Home</a></li>
+            <li><a href="#objective">Objective</a></li>
             <li><a href="#intro">Introduction</a></li>
-            <li><a href="#obj">Project Objective</a></li>
-            <li><a href="#design">Design</a></li>
-            <li><a href="#drawings">Electrical Design</a></li>
-            <li><a href="#testing">Software</a></li>
-            <li><a href="#result">Result</a></li>
+            <li><a href="#design">Design &amp; Testing</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#conclusions">Conclusions</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#budget">Budget</a></li>
+            <li><a href="#references">References</a></li>
+            <li><a href="#code">Code</a></li>
           </ul>
-        </div><!--/.nav-collapse -->
+        </div>
       </div>
     </nav>
 
-    <div class="container">
+    <div class="container" id="top">
 
-      <div class="starter-template">
+      <header class="report-header">
         <h1>Interactive WALL-E Robot</h1>
-        <p class="lead">
-        An ECE 5725 Final Project by Xinrong Zhu (xz875) and Jeongyoon Rhee (jr397)</p>
-      </div>
+        <p class="lead">An offline, voice-controlled robot on a Raspberry Pi 4</p>
+        <p>ECE 5725 Final Project, Cornell University<br>
+          Xinrong Zhu (xz875) and Jeongyoon Rhee (jr397)</p>
+        <p class="report-date">December 2026</p>
+      </header>
 
       <hr>
-      <div class="center-block">
-          <iframe width="640" height="360" src="https://www.youtube.com/embed?v=et91Gea6CPk" frameborder="0" allowfullscreen></iframe>
-          <h4 style="text-align:center;">Demonstration Video</h4>
-      </div>
 
-      <hr id="intro">
-
-      <div style="text-align:center;">
-              <h2>Introduction</h2>
-              <p style="text-align: left;padding: 0px 30px;">
-                This project presents an interactive desktop WALL-E robot built around a Raspberry Pi 4.
-                The system is designed to move with two DC motors, two degrees of freedom head, and one degree of freedom arms.
-                It has two modes, driver control and voice control. During driver control, an EasySMX X15 game controller sends motion commands over Bluetooth, and WALL-E displays
-                what it sees from the camera through the piTFT. In voice control mode, it can recognize a face with a camera, understand voice commands, and respond
-                through speech and an emotional display. It can perform gestures and short dance routines,
-                and answer simple conversational questions and mathematical word problems.
-              </p>
-              <p style="text-align: left;padding: 0px 30px;">
-              </p>
-      </div>
-
-    <hr id='obj'>
-
-      <div class="row">
-          <div class="col-md-4" style="text-align:center;">
-          <img class="img-rounded" src="pics/1.jpg" alt="WALL-E robot or system image" width="240" height="300">
+      <!-- ============================== OBJECTIVE ============================== -->
+      <section id="objective">
+        <div class="row row-vcenter">
+          <div class="col-md-4 text-center">
+            <img class="img-rounded img-responsive center-block" src="pics/robot.jpg" alt="The finished WALL-E robot: yellow 3D-printed body on treads, black head with the camera, two raised arms, and a smiling face on the PiTFT screen" width="300" height="316">
           </div>
           <div class="col-md-8">
-          <h2>Project Objective:</h2>
-          <ul>
-              <li>Build a safe, responsive, and recognizable WALL-E-inspired robot using a Raspberry Pi 4.</li>
-              <li>Combine motion, vision, voice, conversation, and a visual expression interface into one system.</li>
-              <li>Support natural voice commands for driving, gestures, head movement, and dancing.</li>
-              <li>Run speech recognition and language processing locally without cloud APIs.</li>
-              <li>Detect and track a face while preventing the robot from colliding with nearby obstacles.</li>
-              <li>Display listening, thinking, acting, and emotional states on a 320 × 240 PiTFT.</li>
-          </ul>
+            <h2 class="objective-title">Project Objective</h2>
+            <ul class="objective-list">
+              <li>Build a small WALL-E-inspired robot that people can talk to and drive.</li>
+              <li>Understand speech entirely on the Raspberry Pi, with no cloud services.</li>
+              <li>Move safely: only clear commands move it, and the e-stop always works.</li>
+              <li>Show its state with animated faces, speech, head tracking, and gestures.</li>
+              <li>Offer a second way to play: driving with a Bluetooth game controller.</li>
+            </ul>
           </div>
-      </div>
+        </div>
+      </section>
 
-    <hr id='design'>
-
-      <div style="text-align:center;">
-              <h2>Mechanical Design</h2>
-              <p style="text-align: left;padding: 0px 30px;">We adapted an existing WALL-E model in Autodesk Fusion 360, modifying its parts to fit the robot’s hardware around a Raspberry Pi 4. Each side of the base has two LEGO wheels connected by a tread. A yellow motor directly drives one wheel on each side, moving the tread around both wheels. We 3D-printed the custom parts and spray-painted them to give WALL-E a retro, worn look.</p>
-              <p style="text-align: left;padding: 0px 30px;">The head has two degrees of freedom. The pan servo sits inside the body and connects directly to the neck, turning the head and neck together left and right. The tilt servo sits at the top of the neck and nods the head forward and backward. The Raspberry Pi Camera sits inside the head and moves with it. Each arm has one degree of freedom and uses its own servo to move up and down. The speaker hangs off the back of the robot.</p>
-              <p style="text-align: left;padding: 0px 30px;">The base model is the <a href="https://makerworld.com/en/models/620832-higher-quality-wall-e-model#profileId-1951286">Higher Quality Wall-E Model on MakerWorld</a>.</p>
-              <div class="row" style="max-width: 930px; margin: 0 auto;">
-                  <figure class="col-xs-6">
-                      <img class="img-rounded img-responsive" src="pics/cad_front.png" alt="Front view of the WALL-E CAD model" width="450">
-                      <figcaption>Front side view of the WALL-E CAD assembly</figcaption>
-                  </figure>
-                  <figure class="col-xs-6">
-                      <img class="img-rounded img-responsive" src="pics/cad_back.png" alt="Back view of the WALL-E CAD model" width="450">
-                      <figcaption>Back view of the WALL-E CAD assembly</figcaption>
-                  </figure>
-              </div>
-      </div>
-
-    <hr id='drawings'>
-
-      <div style="padding: 0 30px;">
-              <h2 class="text-center">Electrical Design</h2>
-              <h4>Power Distribution</h4>
-              <p>A 5 V power bank powers the Raspberry Pi 4, and a separate 6 V battery feeds the motor supply input (VM) on the SparkFun TB6612FNG dual H-bridge from Lab 3. The 6V battery pack also powers the four servos. The Pi, motor driver, motor battery, and servo supply share a common ground so the GPIO signals have the same voltage reference.</p>
-
-              <h4>Drive Motors and Servos</h4>
-              <p>Each H-bridge channel drives one tread motor. Two GPIO signals per channel set the direction, and the PWM input is used as a digital enable for full-power movement. Each arm and each head axis has its own servo signal. </p>
-
-              <h4>Camera, Display, and Audio</h4>
-              <p>The Raspberry Pi Camera Module 3 connects through the Pi's CSI ribbon connector. The 2.8-inch capacitive PiTFT mounts on the GPIO header and uses SPI for the 320 × 240 display and I²C for touch. The rear speaker receives analog audio through the Pi's 3.5 mm jack.</p>
-
-              <h4>Wiring Diagram</h4>
-              <figure class="text-center">
-                  <img class="img-rounded img-responsive" style="margin: 0 auto;" src="pics/wiring_diagram.png" alt="WALL-E electrical wiring diagram">
-                  <figcaption>WALL-E electrical wiring diagram</figcaption>
-              </figure>
-      </div>
-
-    <hr id='testing'>
-
-      <div style="padding: 0 30px;">
-              <h2 class="text-center">Software</h2>
-              <h4>Driver Control</h4>
-              <p>In driver-control mode, the Raspberry Pi reads an EasySMX X15 gamepad paired over Bluetooth in Pro Controller mode. A Python program uses Pygame to read the sticks and buttons. The left stick drives and turns the robot, the right stick pans and tilts the head, and the shoulder buttons raise and lower each arm independently.</p>
-              <p>The drive code ignores small stick movements and uses the dominant axis to choose between driving straight and turning. The motors run at full power when commanded. The code briefly disables the motor outputs before reversing direction and stops the treads when the stick returns to center or the controller disconnects.</p>
-              <p>The servo code turns gamepad input into small position updates and uses pigpio to generate DMA-timed 50 Hz pulses for the head and arms. A separate process handles the live camera feed and writes frames to the PiTFT, keeping camera processing out of the controller loop.</p>
-              <h4>Voice Control</h4>
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
-      </div>
-
-    <hr id='result'>
-
-      <div style="text-align:center;">
-              <h2>Result</h2>
-              <p style="text-align: left;padding: 0px 30px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum lorem nulla, consectetur at leo vel, pretium bibendum nisl. Cras blandit quam a enim ultrices, eu convallis enim posuere. Donec eleifend enim sed purus consectetur, vitae cursus lectus varius. Vivamus consectetur felis nec est venenatis posuere. Phasellus vitae aliquet erat. In laoreet lacinia mollis. Quisque iaculis nisl fermentum pharetra lobortis. Donec rhoncus dui sem, ac molestie leo tristique vel. Phasellus in nibh feugiat, fringilla lectus in, elementum magna. Etiam quis dui condimentum, tempus ex in, dapibus est. Cras ut congue augue. Donec ac enim ex. Ut id tristique risus, vel porttitor quam. Sed ultricies enim eu nibh porttitor, vel sodales enim feugiat. Fusce volutpat venenatis magna ac ultrices. Curabitur eget urna ut nulla mattis convallis non eu diam.</p>
-      </div>
-
-    <hr>
-
-    <div class="row" style="text-align:center;">
-          <h2>Work Distribution</h2>
-          <div style="text-align:center;">
-              <img class="img-rounded" src="pics/group.jpg" alt="Generic placeholder image" style="width:80%;">
-              <h4>Project group picture</h4>
-          </div>
-          <div class="col-md-6" style="font-size:16px">
-              <img class="img-rounded" src="pics/a.png" alt="Generic placeholder image" width="240" height="240">
-              <h3>Rick</h3>
-              <p class="lead">netid@cornell.edu</p>
-              <p>Designed the overall software architecture (Just being himself).
-          </div>
-          <div class="col-md-6" style="font-size:16px">
-              <img class="img-rounded" src="pics/b.png" alt="Generic placeholder image" width="240" height="240">
-              <h3>Morty</h3>
-              <p class="lead">netid@cornell.edu</p>
-              <p>Tested the overall system.
-          </div>
-      </div>
-
-    <hr>
-      <div style="font-size:18px">
-          <h2>Parts List</h2>
-          <ul>
-              <li>Raspberry Pi 4, 2GB RAM</li>
-              <li>2.8-inch 320 × 240 ILI9341 PiTFT</li>
-              <li>Raspberry Pi Camera Module 3</li>
-              <li>Lab 3 two-wheel DC motor assembly and motor driver</li>
-              <li>TB6612FNG motor driver, in the original design</li>
-              <li>Four SG92R micro servos</li>
-              <li>PCA9685 I2C servo controller, in the original design</li>
-              <li>HC-SR04 ultrasonic distance sensor</li>
-              <li>USB microphone and speaker</li>
-              <li>Push-to-talk and emergency-stop controls</li>
-              <li>Separate servo power source</li>
-              <li>LEDs, resistors, wires, and other lab components</li>
-          </ul>
-          <h3>Total Cost: [enter final amount]</h3>
-      </div>
       <hr>
-      <div style="font-size:18px">
-          <h2>References</h2>
-          <a href="https://www.raspberrypi.com/documentation/">Raspberry Pi Documentation</a><br>
-          <a href="https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf">PiCamera2 Manual</a><br>
-          <a href="https://www.ti.com/product/TB6612FNG">TB6612FNG Motor Driver Documentation</a><br>
-          <a href="https://www.adafruit.com/product/815">PCA9685 16-Channel Servo Driver</a><br>
-          <a href="http://abyz.me.uk/rpi/pigpio/">pigpio Library</a><br>
-          <a href="https://github.com/ggerganov/whisper.cpp">whisper.cpp</a><br>
-          <a href="https://github.com/ggerganov/llama.cpp">llama.cpp</a><br>
-          <a href="https://docs.opencv.org/">OpenCV Documentation</a><br>
-          <a href="https://www.pygame.org/docs/">Pygame Documentation</a><br>
-          <a href="https://espeak.sourceforge.net/">eSpeak NG</a><br>
-          <a href="http://getbootstrap.com/">Bootstrap</a><br>
 
-      </div>
+      <section id="video">
+        <h2>Demonstration Video</h2>
+        <div class="video-wrap">
+          <div class="embed-responsive embed-responsive-16by9">
+            <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/et91Gea6CPk" title="WALL-E robot demonstration video" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
 
-    <hr>
+      <hr>
 
-      <div class="row">
-              <h2>Code Appendix</h2>
-              <pre><code>
-// Rule-based command dispatch: hardware control is limited to validated actions.
-if (command == "forward") {
-    action_queue.put({"type": "forward", "duration": 2.0});
-} else if (command == "turn_left") {
-    action_queue.put({"type": "turn_left", "angle": 90});
-} else if (command == "wave") {
-    action_queue.put({"type": "wave"});
-} else if (command == "stop") {
-    emergency_stop.set();
-}
+      <!-- ============================== INTRODUCTION ============================== -->
+      <section id="intro">
+        <h2>Introduction</h2>
+        <p>WALL-E is a desktop robot built around a Raspberry Pi 4 with 2 GB of memory. It drives on two treads,
+          turns its head left, right, up, and down, and raises each arm. A small screen on its chest shows an
+          animated face, and a speaker gives it a voice.</p>
+        <p>The robot has two modes. In <strong>voice mode</strong>, you hold a button, speak, and WALL-E answers.
+          It can follow commands such as "turn left and wave" or "dance", chat about simple topics, and solve
+          arithmetic and short word problems. Its head follows the nearest face it sees. In
+          <strong>controller mode</strong>, a Bluetooth game controller drives the treads, moves the head and arms,
+          and plays the robot's gestures. A button on the screen switches between the two modes.</p>
+        <p>Everything runs on the Pi itself: speech recognition, a small language model, face detection, and the
+          robot's control. The main design idea is that <em>rules, not the language model, decide how the robot
+          moves</em>. The language model only writes chat replies, so a misheard sentence cannot make the robot
+          drive off.</p>
 
-// Illustrative face-tracking error calculation.
-face_x_error = detected_face_center_x - image_center_x;
-servo_position += TRACK_GAIN * face_x_error;
-servo_position = clamp(servo_position, servo_min, servo_max);
-              </code></pre>
-              <p style="text-align:left;padding:0px 30px;">
-                Replace the illustrative appendix above with the team's key final source snippets:
-                command parsing and validation, multiprocessing communication, face-tracking control,
-                ultrasonic obstacle stopping, or PiTFT expression output.
-              </p>
-      </div>
+        <div class="row row-vcenter">
+          <div class="col-md-6">
+            <figure>
+              <img class="img-responsive" src="pics/walle_drawing.svg" alt="Drawing of WALL-E with numbered labels on the camera, head servos, screen, buttons, arm servos, drive motors, microphone and speaker, and Raspberry Pi" width="450" height="420">
+              <figcaption>Figure 1. Where the main parts sit. Drawing by the team.</figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6">
+            <h3>Parts in Figure 1</h3>
+            <ol class="parts-key">
+              <li><strong>Camera</strong> in the head: sees faces.</li>
+              <li><strong>Head servos</strong>: pan (left and right) and tilt (up and down).</li>
+              <li><strong>PiTFT screen</strong>: the animated face.</li>
+              <li><strong>PiTFT buttons</strong>: top switches modes, bottom is the emergency stop.</li>
+              <li><strong>Arm servos</strong>: one per arm, up and down.</li>
+              <li><strong>Drive motors</strong>: one per tread, through a motor driver.</li>
+              <li><strong>Microphone and speaker</strong>: hearing and voice.</li>
+              <li><strong>Raspberry Pi 4</strong>: runs all of the software.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
 
-    </div><!-- /.container -->
+      <hr>
+
+      <!-- ============================== DESIGN AND TESTING ============================== -->
+      <section id="design">
+        <h2>Design and Testing</h2>
+
+        <h3 id="mechanical">Mechanical Design</h3>
+        <p>We adapted an existing WALL-E model in Autodesk Fusion 360, modifying its parts to fit the robot's
+          hardware around a Raspberry Pi 4. Each side of the base has two LEGO wheels connected by a tread.
+          A yellow motor directly drives one wheel on each side, moving the tread around both wheels. We
+          3D-printed the custom parts and spray-painted them to give WALL-E a retro, worn look.</p>
+        <p>The head has two degrees of freedom. The pan servo sits inside the body and connects directly to the
+          neck, turning the head and neck together left and right. The tilt servo sits at the top of the neck and
+          nods the head forward and backward. The Raspberry Pi Camera sits inside the head and moves with it.
+          Each arm has one degree of freedom and uses its own servo to move up and down. The speaker hangs off
+          the back of the robot.</p>
+        <p>The base model is the <a href="https://makerworld.com/en/models/620832-higher-quality-wall-e-model#profileId-1951286">Higher Quality Wall-E Model on MakerWorld</a>.</p>
+        <div class="row">
+          <figure class="col-sm-6">
+            <img class="img-rounded img-responsive" src="pics/cad_front.png" alt="Front view of the WALL-E CAD model" width="450">
+            <figcaption>Figure 2. Front view of the CAD assembly.</figcaption>
+          </figure>
+          <figure class="col-sm-6">
+            <img class="img-rounded img-responsive" src="pics/cad_back.png" alt="Back view of the WALL-E CAD model" width="450">
+            <figcaption>Figure 3. Back view of the CAD assembly.</figcaption>
+          </figure>
+        </div>
+
+        <h3 id="electrical">Electrical Design</h3>
+        <p><strong>Power.</strong> A 5 V power bank powers the Raspberry Pi. A separate 6 V battery pack powers
+          the two drive motors and the four servos, so motor noise and current spikes stay away from the Pi.
+          All grounds are tied together so the Pi's signals share one reference.</p>
+        <p><strong>Motors and servos.</strong> A SparkFun TB6612FNG dual H-bridge from Lab 3 drives the two tread
+          motors. The four SG92R servos (head pan, head tilt, left arm, right arm) take their control signals
+          straight from Pi GPIO pins, timed by the pigpio daemon so they hold steady.</p>
+        <p><strong>Senses and output.</strong> The Camera Module 3 connects to the Pi's camera port. The 2.8-inch
+          PiTFT sits on the GPIO header; its top button switches modes and its bottom button is the emergency
+          stop. A USB microphone records speech, and a small speaker plays the robot's voice from the Pi's
+          headphone jack. The game controller connects over Bluetooth.</p>
+        <figure class="figure-wide">
+          <img class="img-responsive" src="pics/wiring_diagram.svg" alt="Wiring diagram: the Raspberry Pi 4 connects to the TB6612FNG motor driver and four servos through GPIO, with the PiTFT, camera, USB microphone, speaker, Bluetooth controller, a 5 V power bank for the Pi, and a 6 V battery for the motors and servos" width="1200" height="830">
+          <figcaption>Figure 4. Wiring diagram. Line colors follow the legend under the diagram.</figcaption>
+        </figure>
+
+        <h3 id="software">Software Architecture</h3>
+        <p>The software is written in Python and split into six processes that run at the same time, so a slow
+          step never freezes the rest of the robot. For example, the face keeps animating and the head keeps
+          tracking while the language model is thinking. Each piece of hardware has exactly one owner: the
+          <em>motion</em> process owns the wheels and arms, and the <em>vision</em> process owns the head.
+          The other processes ask them to move by sending messages.</p>
+        <figure class="figure-wide">
+          <img class="img-responsive" src="pics/architecture.svg" alt="Software architecture: the microphone feeds the brain process, the controller feeds the controller process, the PiTFT buttons feed main, and the camera feeds vision. Brain talks to the local llama-server, sends speech and moods to expression, and numbered commands to motion. Motion drives the motors and arms and forwards head gestures to vision, which drives the head servos." width="1100" height="580">
+          <figcaption>Figure 5. The six processes and how they talk to each other.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>main</strong> starts everything, watches the buttons, switches modes, and passes the
+            emergency stop to every process. Every process checks it many times per second and stops its
+            hardware.</li>
+          <li><strong>brain</strong> records speech while the A button is held, turns it into text, and decides
+            the reply.</li>
+          <li><strong>expression</strong> draws the face on the PiTFT and speaks the reply.</li>
+          <li><strong>motion</strong> runs the actions of each command in order, such as "turn left, then nod".</li>
+          <li><strong>vision</strong> finds faces in the camera image and turns the head to follow them.</li>
+          <li><strong>controller</strong> reads the game controller.</li>
+        </ul>
+
+        <h3 id="voice">Understanding Speech</h3>
+        <p>When you hold A and speak, <a href="#ref-whisper">whisper.cpp</a> (the small "tiny.en" model) turns
+          the recording into text. The text then goes through the steps in Figure 6, in order. The first three
+          are plain rules: they are instant and always give the same answer. Only the last two use the language
+          model, Qwen2.5-0.5B, which runs on the Pi through llama.cpp.</p>
+        <figure class="figure-wide">
+          <img class="img-responsive" src="pics/understanding.svg" alt="Speech is turned into text by whisper.cpp. The text is checked in order: a command the rules fully understand, small talk, arithmetic, a word problem, and anything else. The first three are answered by rules; word problems and other questions use the Qwen2.5-0.5B language model." width="1100" height="330">
+          <figcaption>Figure 6. How WALL-E decides what to do with a sentence.</figcaption>
+        </figure>
+        <p>We first let the language model choose the robot's actions too, but it picked the right ones only
+          about 65% of the time, and sometimes moved the robot when it should not have. So the rules now handle
+          every action. They understand many ways of saying the same thing ("go forward", "move ahead",
+          "spin around"), and can chain several actions in one sentence. A sentence the rules do not fully
+          understand is treated as conversation, so it can never move the robot. For word problems, the model
+          only writes the math expression; the code computes the answer, so the number is always right if the
+          expression is.</p>
+
+        <h3 id="expression">Faces and Voice</h3>
+        <p>The PiTFT shows an animated face that matches what the robot is doing: sound waves while it listens,
+          a thinking face while it works out an answer, a moving mouth while it talks, and a mood (happy,
+          excited, curious, sad) that fits the reply. A question mark means it did not understand. The robot
+          speaks with eSpeak NG. All animation frames are drawn once at startup, so the face stays smooth even
+          while the language model keeps the processor busy.</p>
+        <figure class="figure-wide">
+          <img class="img-responsive" src="pics/faces.png" alt="Eight PiTFT faces: listening with sound waves, thinking, happy, excited, curious, sad, neutral, and a question mark for not understanding" width="1030" height="462">
+          <figcaption>Figure 7. Faces on the PiTFT, drawn by the robot's own code.</figcaption>
+        </figure>
+
+        <h3 id="tracking">Face Tracking</h3>
+        <p>The vision process looks for faces in the camera image about 15 times per second and turns the head a
+          little toward the largest face each time, so the head moves smoothly instead of jumping. If no one is
+          in view for a while, the head slowly looks around. We started with OpenCV's classic Haar face
+          detector, but it found our faces in only 8% of frames at the robot's viewing angles. We switched to
+          OpenCV's YuNet detector, a small neural network, which found them in 89 to 100% of frames.</p>
+
+        <h3 id="controller">Controller Mode</h3>
+        <p>The first version of driver control was a standalone Pygame program by Xinrong, which proved the
+          stick mappings, dead zones, and servo control on the real robot. For the final system we built the same
+          controls into the robot software as its own process, so both modes share the same motors, faces, and
+          emergency stop. Holding A still lets you talk to the robot in controller mode.</p>
+        <table class="table table-condensed table-striped">
+          <caption>Table 1. Controller layout (EasySMX X15 in Switch Pro Controller mode).</caption>
+          <thead>
+            <tr><th scope="col">Control</th><th scope="col">Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Left stick</td><td>Drive forward and back, turn left and right</td></tr>
+            <tr><td>Right stick</td><td>Move the head</td></tr>
+            <tr><td>L / R and ZL / ZR</td><td>Raise and lower the left and right arms</td></tr>
+            <tr><td>A (hold)</td><td>Talk to the robot</td></tr>
+            <tr><td>B, X, Y</td><td>Nod, wave, dance</td></tr>
+            <tr><td>Minus / Plus</td><td>Stop / rest the servos</td></tr>
+          </tbody>
+        </table>
+        <p>For safety, the wheels stop on their own if the controller stops sending updates for a fraction of a
+          second, for example when Bluetooth drops.</p>
+
+        <h3 id="testing">Testing</h3>
+        <ul>
+          <li><strong>Automated tests.</strong> The parts that make decisions (command rules, math, action
+            ordering, tracking, controller mapping, animation) are separate from the hardware code, so we tested
+            them on a laptop without the robot. The final version passes 557 tests on the Pi.</li>
+          <li><strong>Language tests.</strong> We kept sets of typed sentences with the expected result, including
+            a held-out set we never tuned on, and a "must not move" set of questions that sound like commands.</li>
+          <li><strong>Voice tests.</strong> We played synthesized spoken commands through the whole speech
+            pipeline to find words whisper often mishears or writes differently, and made the rules accept them.</li>
+          <li><strong>On the robot.</strong> We calibrated servo limits, turn timing, the microphone's noise
+            level, and tracking speed on the Pi, measured response times there, and ran the full demo many
+            times, including hour-long runs.</li>
+        </ul>
+
+        <h3 id="issues">Problems We Hit</h3>
+        <ul>
+          <li><strong>The language model was not reliable enough to control the robot.</strong> We moved every
+            action into rules, as described above. A second attempt, using the model only to classify commands,
+            still moved the robot on 17% of sentences that should not move it, so we dropped it.</li>
+          <li><strong>Speech recognition invented words.</strong> Giving whisper a list of expected words made it
+            "hear" commands in silence, so we turned that off and handled common mishearings in the rules
+            instead. Background noise was cut with a filter and a calibrated silence level.</li>
+          <li><strong>Heat.</strong> Speech recognition, the language model, and face detection together push the
+            Pi hard. Running face detection on one processor core instead of four kept the head responsive while
+            leaving room for the rest. After about an hour, the Pi still reached 84&nbsp;°C and slowed itself down.</li>
+          <li><strong>Not enough GPIO pins.</strong> The PiTFT, motor driver, and four servos use most of the
+            header, so we left out the ultrasonic distance sensor we had planned.</li>
+          <li><strong>Bluetooth.</strong> The controller connection sometimes dropped after 10 to 15 minutes.
+            The robot stops safely when this happens, and the controller reconnects.</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <!-- ============================== RESULTS ============================== -->
+      <section id="results">
+        <h2>Results</h2>
+        <p>Everything we planned for the final demo worked: WALL-E followed spoken commands and chained actions,
+          chatted, solved math problems, showed its faces, tracked faces with its head, switched to controller
+          mode and back, and stopped immediately on the emergency-stop button. The robot runs completely offline.</p>
+        <table class="table table-condensed table-striped">
+          <caption>Table 2. Measured performance.</caption>
+          <thead>
+            <tr><th scope="col">What we measured</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Typed commands understood correctly</td><td>97 to 100% across three test sets</td></tr>
+            <tr><td>Spoken commands, synthetic voice (harder than a real person)</td><td>73 to 80%</td></tr>
+            <tr><td>Language model choosing actions (rejected design)</td><td>about 65%</td></tr>
+            <tr><td>Speech to text on the Pi</td><td>about 6.5 s</td></tr>
+            <tr><td>Full voice turn, from releasing A to the answer</td><td>about 7.5 s with rules, up to 14.5 s with the language model</td></tr>
+            <tr><td>Faces found in camera frames</td><td>89 to 100% with YuNet (8% with Haar)</td></tr>
+            <tr><td>Face tracking rate</td><td>15 frames per second on one core</td></tr>
+            <tr><td>Automated tests</td><td>557 passing on the Pi</td></tr>
+          </tbody>
+        </table>
+        <p>The slowest part of a conversation is waiting: about 7 seconds for a rule-based answer and up to 15
+          seconds for a chat answer. The thinking face makes this wait clear to the person talking to the robot.</p>
+      </section>
+
+      <hr>
+
+      <!-- ============================== CONCLUSIONS ============================== -->
+      <section id="conclusions">
+        <h2>Conclusions</h2>
+        <p>A Raspberry Pi 4 with 2 GB of memory can run a friendly, talking robot without the cloud. The most
+          important lesson was to give a small language model only the jobs it is good at. Letting it chat and
+          write math expressions made the robot feel lively, while keeping movement in rules made the robot safe
+          and predictable. Splitting the software into processes with one owner per piece of hardware kept the
+          robot responsive, and testing the decision logic without hardware let us change it quickly.</p>
+        <p>What did not work: letting the language model pick actions, giving whisper a word list, and the Haar
+          face detector. Each was replaced by a simpler or more reliable method.</p>
+      </section>
+
+      <section id="future">
+        <h2>Future Work</h2>
+        <ul>
+          <li>Add a heatsink and fan so the Pi can run for hours without slowing down.</li>
+          <li>Shorten the wait with faster speech recognition, for example by starting while the person is still
+            talking.</li>
+          <li>Add an obstacle sensor, using a GPIO expander to free up pins.</li>
+          <li>Make the Bluetooth connection more robust, or offer a wired controller option.</li>
+          <li>Remember people's faces and names, and use a more natural voice.</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <!-- ============================== TEAM ============================== -->
+      <section id="team">
+        <h2>Work Distribution</h2>
+        <div class="team-photo-placeholder">Team photo</div>
+        <div class="row">
+          <div class="col-md-6 member">
+            <h3>Xinrong Zhu</h3>
+            <p>xz875@cornell.edu</p>
+            <ul>
+              <li>Mechanical design: CAD changes, 3D printing, painting</li>
+              <li>Electrical wiring and assembly</li>
+              <li>First driver-control program</li>
+              <li>Hardware testing</li>
+            </ul>
+          </div>
+          <div class="col-md-6 member">
+            <h3>Jeongyoon Rhee</h3>
+            <p>jr397@cornell.edu</p>
+            <ul>
+              <li>Software architecture and processes</li>
+              <li>Speech, command rules, and language model</li>
+              <li>Faces, voice, and face tracking</li>
+              <li>Controller mode integration and tests</li>
+            </ul>
+          </div>
+        </div>
+        <p class="text-center">Both of us worked on assembly, calibration, and the final demo.</p>
+      </section>
+
+      <hr>
+
+      <!-- ============================== BUDGET ============================== -->
+      <section id="budget">
+        <h2>Parts List and Budget</h2>
+        <p>We borrowed every part from the ECE 5725 lab, so the project cost nothing out of pocket.</p>
+        <table class="table table-condensed table-striped">
+          <caption>Table 3. Bill of materials.</caption>
+          <thead>
+            <tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">Source</th><th scope="col">Cost</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Raspberry Pi 4, 2 GB</td><td>1</td><td>Lab</td><td>$0</td></tr>
+            <tr><td>Adafruit 2.8" capacitive PiTFT</td><td>1</td><td>Lab</td><td>$0</td></tr>
+            <tr><td>Raspberry Pi Camera Module 3</td><td>1</td><td>Lab</td><td>$0</td></tr>
+            <tr><td>SparkFun TB6612FNG motor driver</td><td>1</td><td>Lab</td><td>$0</td></tr>
+            <tr><td>Yellow DC gear motors (Lab 3)</td><td>2</td><td>Lab</td><td>$0</td></tr>
+            <tr><td>SG92R micro servos</td><td>4</td><td>Lab</td><td>$0</td></tr>
+            <tr><td>USB microphone</td><td>1</td><td>Lab</td><td>$0</td></tr>
+            <tr><td>Speaker (3.5 mm input)</td><td>1</td><td>Lab</td><td>$0</td></tr>
+            <tr><td>EasySMX X15 game controller</td><td>1</td><td>Lab</td><td>$0</td></tr>
+            <tr><td>5 V power bank and 6 V battery pack</td><td>1 each</td><td>Lab</td><td>$0</td></tr>
+            <tr><td>LEGO wheels and treads, wires, screws</td><td></td><td>Lab</td><td>$0</td></tr>
+            <tr><td>3D-printing filament and spray paint</td><td></td><td>Lab</td><td>$0</td></tr>
+            <tr><th scope="row" colspan="3">Total</th><th>$0</th></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <hr>
+
+      <!-- ============================== REFERENCES ============================== -->
+      <section id="references">
+        <h2>References</h2>
+        <ol>
+          <li><a href="https://makerworld.com/en/models/620832-higher-quality-wall-e-model#profileId-1951286">Higher Quality Wall-E Model</a>, MakerWorld (base CAD model)</li>
+          <li><a href="https://www.raspberrypi.com/documentation/">Raspberry Pi Documentation</a></li>
+          <li><a href="https://datasheets.raspberrypi.com/camera/picamera2-manual.pdf">The Picamera2 Library manual</a></li>
+          <li><a href="https://learn.adafruit.com/adafruit-2-8-pitft-capacitive-touch">Adafruit 2.8" PiTFT capacitive touch guide</a></li>
+          <li><a href="https://learn.sparkfun.com/tutorials/tb6612fng-hookup-guide">SparkFun TB6612FNG Hookup Guide</a></li>
+          <li><a href="https://abyz.me.uk/rpi/pigpio/">pigpio library</a></li>
+          <li id="ref-whisper"><a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> (speech recognition)</li>
+          <li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (language model server)</li>
+          <li><a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF">Qwen2.5-0.5B-Instruct</a>, Qwen team</li>
+          <li><a href="https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet">YuNet face detector</a>, OpenCV Model Zoo</li>
+          <li><a href="https://docs.opencv.org/4.x/">OpenCV documentation</a></li>
+          <li><a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (text to speech)</li>
+          <li><a href="https://python-evdev.readthedocs.io/">python-evdev</a> (game controller input)</li>
+          <li><a href="https://www.pygame.org/docs/">Pygame documentation</a> (first driver-control program, face drawing)</li>
+          <li>ECE 5725 lab handouts, Cornell University (Lab 3 motor control)</li>
+          <li><a href="https://getbootstrap.com/docs/3.3/">Bootstrap 3</a> (this website's layout)</li>
+        </ol>
+        <p>WALL-E is a character owned by Disney and Pixar. This is a non-commercial student project inspired by
+          the film. All photos, drawings, and diagrams on this page were made by the team, except the CAD model
+          it is based on (reference 1).</p>
+      </section>
+
+      <hr>
+
+      <!-- ============================== CODE APPENDIX ============================== -->
+      <section id="code">
+        <h2>Code Appendix</h2>
+        <p>The complete source code is on the <a href="code.html">full code page</a> and on GitHub at
+          <a href="https://github.com/Jyrheeee/wall_e">github.com/Jyrheeee/wall_e</a>. Below are three short
+          pieces that show the main ideas.</p>
+
+        <h3>How a sentence is answered</h3>
+        <p>Rules come first. The language model is only asked when no rule applies.</p>
+        <pre><code>def ask(self, text):
+    """Return a reply for the text. This always returns a valid reply."""
+    reply = quick_reply(text)
+    if reply is not None:
+        return reply
+    if looks_like_math(text):
+        return self._ask_math(text)
+    return self._ask_chat(text)</code></pre>
+
+        <h3>Only commands move the robot</h3>
+        <p>A reply's actions go to the motion process only if the rules recognized the sentence as a command.
+          A chat answer can at most nod or shake the head.</p>
+        <pre><code>def handle_text(text, brain, send_expression, send_actions, send_gestures, thinking):
+    is_command = parse_command(text) is not None
+    needs_llm = not is_command and quick_reply(text) is None
+    if needs_llm:
+        send_expression({"state": "thinking"})
+        thinking.set()
+    try:
+        reply = brain.ask(text)
+    finally:
+        thinking.clear()
+    send_expression({"say": reply["say"], "mood": face_mood(reply)})
+    if reply["actions"]:
+        (send_actions if is_command else send_gestures)(reply["actions"])
+    send_expression({"state": "idle"})
+    return reply</code></pre>
+
+        <h3>Following a face</h3>
+        <p>Each frame, the head moves part of the way toward the face, within the servo limits.</p>
+        <pre><code>def face_error(face, frame_size):
+    """How far the face center is from the image center, from -1 to 1 on each axis."""
+    x, y, width, height = face
+    frame_width, frame_height = frame_size
+    return (
+        (x + width / 2 - frame_width / 2) / (frame_width / 2),
+        (y + height / 2 - frame_height / 2) / (frame_height / 2),
+    )
 
 
+def _step(error, fov, sign):
+    if abs(error) &lt;= config.TRACK_DEADBAND:
+        return 0.0
+    step = config.TRACK_GAIN * error * fov / 2
+    return sign * max(-config.TRACK_MAX_STEP, min(config.TRACK_MAX_STEP, step))</code></pre>
+      </section>
 
+      <footer>
+        ECE 5725, Fall 2026. Xinrong Zhu and Jeongyoon Rhee.
+      </footer>
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-    <script>window.jQuery || document.write('<script src="../../assets/js/vendor/jquery.min.js"><\/script>')</script>
+    </div>
+
+    <script src="dist/jquery-3.0.0.min.js"></script>
     <script src="dist/js/bootstrap.min.js"></script>
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <!-- <script src="../../assets/js/ie10-viewport-bug-workaround.js"></script> -->
   </body>
 </html>

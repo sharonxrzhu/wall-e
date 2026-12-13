@@ -1,0 +1,154 @@
+body {
+  padding-top: 50px;
+  color: #2d3748;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.report-header {
+  padding: 40px 15px 10px;
+  text-align: center;
+}
+
+.report-header .lead {
+  margin-bottom: 4px;
+}
+
+.report-date {
+  color: #718096;
+}
+
+section {
+  padding-top: 10px;
+}
+
+/* Keep section headings visible below the fixed navbar after a jump. */
+section[id], h3[id], .container[id] {
+  scroll-margin-top: 60px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h3 {
+  margin-top: 28px;
+}
+
+.video-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+figure {
+  margin: 20px auto;
+  text-align: center;
+}
+
+figure img {
+  margin: 0 auto;
+}
+
+figcaption {
+  color: #4a5568;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.figure-wide img {
+  max-width: 100%;
+  height: auto;
+}
+
+.parts-key {
+  padding-left: 22px;
+}
+
+.parts-key li {
+  margin-bottom: 4px;
+}
+
+.table {
+  background: #fff;
+}
+
+.objective-list li {
+  margin-bottom: 6px;
+}
+
+.team-photo-placeholder {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  border: 2px dashed #a0aec0;
+  border-radius: 8px;
+  color: #718096;
+  text-align: center;
+}
+
+.member {
+  text-align: center;
+}
+
+.member ul {
+  text-align: left;
+  display: inline-block;
+}
+
+pre code {
+  font-size: 13px;
+}
+
+.code-listing {
+  max-height: 600px;
+  overflow: auto;
+}
+
+.code-file {
+  margin-top: 36px;
+}
+
+.file-list {
+  column-width: 260px;
+}
+
+.back {
+  text-align: right;
+  font-size: 14px;
+}
+
+footer {
+  margin: 40px 0 30px;
+  color: #718096;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Figure 1: keep the parts list level with the drawing beside it. */
+@media (min-width: 992px) {
+  .row-vcenter {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.parts-key li {
+  margin-bottom: 14px;
+}
+
+.objective-list li {
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .objective-list li {
+    white-space: normal;
+  }
+}
+
+/* Line the Objective heading up with its list instead of centering it in the column. */
+.objective-title {
+  text-align: left;
+  padding-left: 22px;
+}

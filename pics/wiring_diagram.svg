@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" width="1200" height="830" font-family="Helvetica, Arial, sans-serif">
+  <title>WALL-E wiring diagram</title>
+  <desc>Raspberry Pi 4 with the TB6612FNG motor driver, two DC motors, four servos on GPIO pins, the PiTFT, camera, USB microphone, speaker, game controller, and power.</desc>
+  <style>
+    .box { stroke: #4a5568; stroke-width: 1.5; }
+    .pi { fill: #eaf1fb; }
+    .driver { fill: #fdf5e6; }
+    .power { fill: #fdecea; }
+    .part { fill: #f4f6f8; }
+    .servo { fill: #edf7ef; }
+    .wireless { fill: #f3effa; }
+    .title { font-size: 17px; font-weight: bold; fill: #1a202c; text-anchor: middle; }
+    .sub { font-size: 12.5px; fill: #4a5568; text-anchor: middle; }
+    .pin { font-size: 13px; fill: #1a202c; }
+    .pinb { font-size: 13px; font-weight: bold; fill: #1a202c; }
+    .note { font-size: 12px; fill: #4a5568; }
+    .vpos { stroke: #c0392b; stroke-width: 2.2; fill: none; }
+    .gnd { stroke: #2d3748; stroke-width: 2.2; fill: none; }
+    .sig { stroke: #2e7d4f; stroke-width: 2; fill: none; }
+    .motor { stroke: #c27c0e; stroke-width: 2; fill: none; }
+    .bus { stroke: #2f6db5; stroke-width: 2.2; fill: none; }
+    .bt { stroke: #6b46c1; stroke-width: 2; fill: none; stroke-dasharray: 7 5; }
+    .audio { stroke: #805ad5; stroke-width: 2; fill: none; }
+    .dot { stroke: none; }
+  </style>
+
+  <!-- Top row: Pi power, PiTFT, camera, microphone, controller -->
+  <rect rx="8" class="box power" x="20" y="20" width="170" height="96"/>
+  <text class="title" x="105" y="50">Pi power bank</text>
+  <text class="sub" x="105" y="72">5 V, USB-C</text>
+
+  <rect rx="8" class="box part" x="210" y="20" width="320" height="96"/>
+  <text class="title" x="370" y="46">2.8″ capacitive PiTFT</text>
+  <text class="sub" x="370" y="66">Display: SPI (GPIO 7–11, 18, 24, 25)</text>
+  <text class="sub" x="370" y="84">Touch: I²C (GPIO 2, 3)</text>
+  <text class="sub" x="370" y="102">Buttons: GPIO 17 mode, GPIO 27 e-stop</text>
+
+  <rect rx="8" class="box part" x="550" y="20" width="160" height="96"/>
+  <text class="title" x="630" y="50">Camera Module 3</text>
+  <text class="sub" x="630" y="72">IMX708 sensor</text>
+
+  <rect rx="8" class="box part" x="730" y="20" width="160" height="96"/>
+  <text class="title" x="810" y="50">USB microphone</text>
+  <text class="sub" x="810" y="72">voice input</text>
+
+  <rect rx="8" class="box wireless" x="910" y="20" width="270" height="96"/>
+  <text class="title" x="1045" y="50">EasySMX X15 controller</text>
+  <text class="sub" x="1045" y="72">Pro Controller mode</text>
+  <text class="sub" x="1045" y="90">no wires to the Pi</text>
+
+  <!-- Top connections into the Pi -->
+  <path class="vpos" d="M105 116 V150 H470 V190"/>
+  <text class="note" x="120" y="144" fill="#c0392b">USB-C 5 V</text>
+  <path class="bus" d="M505 116 V190"/>
+  <text class="note" x="512" y="160">40-pin header</text>
+  <path class="bus" d="M630 116 V190"/>
+  <text class="note" x="637" y="160">CSI ribbon</text>
+  <path class="bus" d="M770 116 V190"/>
+  <text class="note" x="777" y="160">USB</text>
+  <path class="bt" d="M1045 116 V225 H800"/>
+  <text class="note" x="960" y="218">Bluetooth</text>
+
+  <!-- Raspberry Pi 4 -->
+  <rect rx="8" class="box pi" x="440" y="190" width="360" height="450"/>
+  <text class="title" x="620" y="222">Raspberry Pi 4 (2 GB)</text>
+  <text class="pin" x="452" y="250">3.3 V (pin 1)</text>
+  <text class="pin" x="452" y="285">3.3 V (pin 17)</text>
+  <text class="pin" x="452" y="335">GPIO 6 (pin 31)</text>
+  <text class="pin" x="452" y="370">GPIO 5 (pin 29)</text>
+  <text class="pin" x="452" y="405">GPIO 13 (pin 33)</text>
+  <text class="pin" x="452" y="455">GPIO 20 (pin 38)</text>
+  <text class="pin" x="452" y="490">GPIO 21 (pin 40)</text>
+  <text class="pin" x="452" y="525">GPIO 16 (pin 36)</text>
+  <text class="pin" x="788" y="305" text-anchor="end">GPIO 19 (pin 35)</text>
+  <text class="pin" x="788" y="395" text-anchor="end">GPIO 12 (pin 32)</text>
+  <text class="pin" x="788" y="485" text-anchor="end">GPIO 26 (pin 37)</text>
+  <text class="pin" x="788" y="575" text-anchor="end">GPIO 4 (pin 7)</text>
+  <text class="pin" x="600" y="628" text-anchor="middle">GND (pin 39)</text>
+  <text class="pin" x="740" y="628" text-anchor="middle">3.5 mm jack</text>
+
+  <!-- TB6612FNG -->
+  <rect rx="8" class="box driver" x="230" y="190" width="170" height="450"/>
+  <text class="title" x="315" y="216">TB6612FNG</text>
+  <text class="sub" x="315" y="234">dual H-bridge</text>
+  <text class="pinb" x="390" y="250" text-anchor="end">VCC</text>
+  <text class="pinb" x="390" y="285" text-anchor="end">STBY</text>
+  <text class="pinb" x="390" y="335" text-anchor="end">AIN1</text>
+  <text class="pinb" x="390" y="370" text-anchor="end">AIN2</text>
+  <text class="pinb" x="390" y="405" text-anchor="end">PWMA</text>
+  <text class="pinb" x="390" y="455" text-anchor="end">BIN1</text>
+  <text class="pinb" x="390" y="490" text-anchor="end">BIN2</text>
+  <text class="pinb" x="390" y="525" text-anchor="end">PWMB</text>
+  <text class="pinb" x="240" y="325">AO1</text>
+  <text class="pinb" x="240" y="360">AO2</text>
+  <text class="pinb" x="240" y="445">BO1</text>
+  <text class="pinb" x="240" y="480">BO2</text>
+  <text class="pinb" x="240" y="605">VM</text>
+  <text class="pinb" x="315" y="628" text-anchor="middle">GND</text>
+
+  <!-- Logic power and control signals between the driver and the Pi -->
+  <path class="vpos" d="M400 245 H440 M400 280 H440"/>
+  <path class="sig" d="M400 330 H440 M400 365 H440 M400 400 H440 M400 450 H440 M400 485 H440 M400 520 H440"/>
+
+  <!-- Motors -->
+  <rect rx="8" class="box part" x="20" y="295" width="165" height="80"/>
+  <text class="title" x="102" y="328">Left DC motor</text>
+  <text class="sub" x="102" y="350">left tread</text>
+  <rect rx="8" class="box part" x="20" y="415" width="165" height="80"/>
+  <text class="title" x="102" y="448">Right DC motor</text>
+  <text class="sub" x="102" y="470">right tread</text>
+  <path class="motor" d="M185 320 H230 M185 355 H230 M185 440 H230 M185 475 H230"/>
+
+  <!-- 6 V battery: motor supply (VM) and servo supply -->
+  <rect rx="8" class="box power" x="20" y="565" width="165" height="80"/>
+  <text class="title" x="102" y="598">6 V battery pack</text>
+  <text class="sub" x="102" y="620">motors and servos</text>
+  <text class="pinb" x="196" y="595" fill="#c0392b">+</text>
+  <path class="vpos" d="M185 600 H230"/>
+
+  <!-- Servos -->
+  <rect rx="8" class="box servo" x="880" y="270" width="210" height="60"/>
+  <text class="title" x="985" y="296">Right arm servo</text>
+  <text class="sub" x="985" y="316">SG92R</text>
+  <rect rx="8" class="box servo" x="880" y="360" width="210" height="60"/>
+  <text class="title" x="985" y="386">Left arm servo</text>
+  <text class="sub" x="985" y="406">SG92R</text>
+  <rect rx="8" class="box servo" x="880" y="450" width="210" height="60"/>
+  <text class="title" x="985" y="476">Head tilt servo</text>
+  <text class="sub" x="985" y="496">SG92R, nods up and down</text>
+  <rect rx="8" class="box servo" x="880" y="540" width="210" height="60"/>
+  <text class="title" x="985" y="566">Head pan servo</text>
+  <text class="sub" x="985" y="586">SG92R, turns left and right</text>
+  <path class="sig" d="M800 300 H880 M800 390 H880 M800 480 H880 M800 570 H880"/>
+  <text class="note" x="840" y="293" text-anchor="middle">signal</text>
+
+  <!-- Servo power (V+) and ground rails -->
+  <path class="vpos" d="M1090 290 H1140 M1090 380 H1140 M1090 470 H1140 M1090 560 H1140 M1140 290 V715"/>
+  <path class="gnd" d="M1090 310 H1170 M1090 400 H1170 M1090 490 H1170 M1090 580 H1170 M1170 310 V755"/>
+  <text class="note" x="1140" y="278" text-anchor="middle" fill="#c0392b">V+</text>
+  <text class="note" x="1172" y="298" text-anchor="middle">GND</text>
+  <g fill="#c0392b" class="dot"><circle cx="1140" cy="380" r="3.5"/><circle cx="1140" cy="470" r="3.5"/><circle cx="1140" cy="560" r="3.5"/></g>
+  <g fill="#2d3748" class="dot"><circle cx="1170" cy="400" r="3.5"/><circle cx="1170" cy="490" r="3.5"/><circle cx="1170" cy="580" r="3.5"/></g>
+
+  <!-- 6 V line from the battery to the servo rail, under everything -->
+  <path class="vpos" d="M60 645 V715 H1140"/>
+  <text class="note" x="160" y="708" fill="#c0392b">6 V to servo V+</text>
+
+  <!-- Speaker -->
+  <path class="audio" d="M740 640 V660"/>
+  <rect rx="8" class="box wireless" x="660" y="660" width="170" height="40"/>
+  <text class="title" x="745" y="686" style="font-size:15px">Powered speaker</text>
+
+  <!-- Common ground -->
+  <path class="gnd" d="M140 645 V755 H1170 M315 640 V755 M600 640 V755"/>
+  <g fill="#2d3748" class="dot"><circle cx="140" cy="755" r="3.5"/><circle cx="315" cy="755" r="3.5"/><circle cx="600" cy="755" r="3.5"/><circle cx="1170" cy="755" r="3.5"/></g>
+  <text class="note" x="355" y="772">Common ground: battery −, TB6612FNG GND, Pi GND, and every servo GND are joined</text>
+  <text class="pinb" x="150" y="660" fill="#2d3748">−</text>
+
+  <!-- Legend -->
+  <g transform="translate(20 795)">
+    <path class="vpos" d="M0 6 H30"/><text class="note" x="38" y="10">power</text>
+    <path class="gnd" d="M110 6 H140"/><text class="note" x="148" y="10">ground</text>
+    <path class="sig" d="M225 6 H255"/><text class="note" x="263" y="10">GPIO signal</text>
+    <path class="motor" d="M360 6 H390"/><text class="note" x="398" y="10">motor output</text>
+    <path class="bus" d="M505 6 H535"/><text class="note" x="543" y="10">header, CSI, USB</text>
+    <path class="bt" d="M665 6 H695"/><text class="note" x="703" y="10">Bluetooth</text>
+    <path class="audio" d="M785 6 H815"/><text class="note" x="823" y="10">audio</text>
+    <text class="note" x="905" y="10">GPIO numbers are BCM; pin = header pin</text>
+  </g>
+</svg>
