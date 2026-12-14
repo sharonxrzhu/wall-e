@@ -77,14 +77,25 @@ figcaption {
   margin-bottom: 6px;
 }
 
-.team-photo-placeholder {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 80px 20px;
-  border: 2px dashed #a0aec0;
+.team-photo,
+.member-photo {
+  display: block;
+  max-width: 100%;
   border-radius: 8px;
-  color: #718096;
-  text-align: center;
+}
+
+.team-photo {
+  width: 640px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.member-photo {
+  width: 152px;
+  object-fit: cover;
+  object-position: right center;
+  height: 220px;
+  margin: 28px auto 0;
 }
 
 .member {
