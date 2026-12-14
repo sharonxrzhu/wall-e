@@ -1,8 +1,10 @@
 # Interactive WALL-E Robot
 
+Meet our real-life WALL-E, a Raspberry Pi-powered robot that listens, talks, tracks your face, and brings a little Pixar magic to life—all without an internet connection.
+
 Built by Xinrong Zhu and Jeongyoon Rhee for Cornell University's ECE 4725/5725 final project.
 
-We built a WALL-E-inspired robot that understands voice commands offline on a Raspberry Pi 4. It tracks faces, responds with speech and animated expressions, and can also be driven with a Bluetooth controller.
+You can give WALL-E voice commands or drive it with a Bluetooth controller. Animated expressions show how it responds.
 
 **[View the full robot source code on GitHub](https://github.com/Jyrheeee/wall_e)**
 
